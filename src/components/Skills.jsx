@@ -46,32 +46,6 @@ export default function Skills() {
           </div>
         ))}
       </div>
-
-      <div className="proficiency-section">
-        <h3>Proficiency Levels</h3>
-        <div className="proficiency-bars">
-          {[
-            { label: 'React & JavaScript', percent: 90 },
-            { label: 'Python', percent: 90 },
-            { label: 'CSS & Design', percent: 90 },
-            { label: 'Backend Development', percent: 90 }
-          ].map((bar, idx) => (
-            <div className="bar-item" key={bar.label}>
-              <div className="bar-header">
-                <span className="bar-label">{bar.label}</span>
-              </div>
-              <div className="bar-background">
-                <div
-                  className="bar-fill"
-                  style={{ width: `${bar.percent}%`, boxShadow: '0 0 16px 2px rgba(59,130,246,0.25)' }}
-                >
-                  <span className="bar-value">{bar.percent}%</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

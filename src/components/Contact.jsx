@@ -92,12 +92,6 @@ export default function Contact() {
               <p>Open for collaborations</p>
             </div>
           </div>
-
-          <div className="social-links">
-            <a href="https://github.com/muditagrawal2007" target="_blank" rel="noopener noreferrer" className="social-icon" title="GitHub">🔗</a>
-            <a href="https://www.linkedin.com/in/mudit-agrawal-16929337a/" target="_blank" rel="noopener noreferrer" className="social-icon" title="LinkedIn">�</a>
-            <a href="mailto:muditagrawal9415369961@gmail.com" className="social-icon" title="Email">✉️</a>
-          </div>
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>

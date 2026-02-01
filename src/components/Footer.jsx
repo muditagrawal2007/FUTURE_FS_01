@@ -23,11 +23,6 @@ export default function Footer() {
 
         <div className="footer-section">
           <h4>Follow Me</h4>
-          <div className="social-links-footer">
-            <a href="https://github.com/muditagrawal2007" target="_blank" rel="noopener noreferrer" title="GitHub">GitHub</a>
-            <a href="https://www.linkedin.com/in/mudit-agrawal-16929337a/" target="_blank" rel="noopener noreferrer" title="LinkedIn">LinkedIn</a>
-            <a href="mailto:muditagrawal9415369961@gmail.com" title="Email">Email</a>
-          </div>
         </div>
       </div>
 
