@@ -1,0 +1,303 @@
+.hero {
+  min-height: 100vh;
+  padding: 100px 20px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+.hero-text h1 {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.hero-text .word {
+  display: inline-block;
+  animation: slideUp 0.8s ease-out forwards;
+  opacity: 0;
+  margin-right: 0.2em;
+}
+
+.hero-text .word:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.hero-text .word:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.hero-text .highlight {
+  background: linear-gradient(135deg, #3b82f6, #ec4899, #8b5cf6);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: slideUp 0.8s ease-out 0.6s forwards, gradientFlow 3s ease infinite;
+  opacity: 0;
+  display: inline-block;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: #8b5cf6;
+  margin-bottom: 1rem;
+  animation: slideUp 0.8s ease-out 0.8s forwards;
+  opacity: 0;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: rgba(228, 230, 235, 0.8);
+  margin-bottom: 2rem;
+  max-width: 500px;
+  animation: slideUp 0.8s ease-out 1s forwards;
+  opacity: 0;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  animation: slideUp 0.8s ease-out 1.2s forwards;
+  opacity: 0;
+}
+
+.hero-buttons .btn {
+  animation: popIn 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.hero-buttons .btn:nth-child(1) {
+  animation-delay: 1.3s;
+}
+
+.hero-buttons .btn:nth-child(2) {
+  animation-delay: 1.4s;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-visual {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 1s ease-out 0.5s forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.blob {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  opacity: 0.15;
+  animation: blobAnimation 8s ease-in-out infinite;
+  filter: blur(40px);
+}
+
+@keyframes blobAnimation {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+  25% {
+    transform: translate(30px, -50px) scale(1.1);
+    border-radius: 70% 30% 66% 34% / 33% 66% 34% 67%;
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.9);
+    border-radius: 100% 60% 52% 37% / 57% 73% 37% 43%;
+  }
+  75% {
+    transform: translate(50px, 50px) scale(1.05);
+    border-radius: 20% 80% 16% 84% / 55% 34% 66% 45%;
+  }
+}
+
+.floating-card {
+  position: absolute;
+  padding: 20px 30px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
+    border: 2px solid;
+    border-image: linear-gradient(135deg, #3b82f6, #ec4899, #8b5cf6) 1;
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
+  font-weight: 700;
+  font-size: 1.1rem;
+  animation: float 4s ease-in-out infinite;
+  transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.18);
+    letter-spacing: 0.5px;
+  letter-spacing: 0.5px;
+}
+
+.floating-card:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.25));
+  border-color: rgba(59, 130, 246, 0.8);
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.3);
+  transform: translateY(-8px) scale(1.05);
+}
+
+.card-1 {
+  top: 30px;
+  right: 60px;
+  animation-delay: 0s;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.1));
+}
+
+.card-2 {
+  bottom: 60px;
+  right: 20px;
+  animation-delay: 0.5s;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.1));
+}
+
+.card-3 {
+  bottom: 80px;
+  left: 60px;
+  animation-delay: 1s;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(59, 130, 246, 0.1));
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+}
+
+.mouse {
+  width: 26px;
+  height: 40px;
+  border: 2px solid var(--text-color);
+  border-radius: 13px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6px;
+  transition: all 0.3s ease;
+}
+
+.mouse:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+
+.mouse::before {
+  content: '';
+  width: 3px;
+  height: 10px;
+  background: var(--text-color);
+  border-radius: 2px;
+  animation: mouseScroll 1.5s ease-in-out infinite;
+}
+
+@keyframes mouseScroll {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 0;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-visual {
+    height: 300px;
+  }
+
+  .blob {
+    width: 250px;
+    height: 250px;
+  }
+}
